@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agentic RAG</title>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', path='/css/style.css') }}">
+
+<script
+    src="{{ url_for('static', path='/js/app.js') }}"
+    defer>
+</script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="logo">R</div>
+
+            <div>
+                <h2>Agentic RAG</h2>
+                <p>Knowledge Assistant</p>
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <div class="server-status">
+                <span id="status-dot"></span>
+                <span id="health-status">Connecting...</span>
+            </div>
+
+            <!-- Knowledge Base Panel -->
+            <details class="knowledge-panel">
+
+                <summary class="nav-btn">
+                    Knowledge Base
+                </summary>
+
+                <div class="upload-section">
+
+                    <h3>Upload Document</h3>
+
+                    <p>Add documents to your knowledge base.</p>
+
+                    <form id="upload-form">
+
+                        <label for="document">Document</label>
+
+                        <input
+                            type="file"
+                            id="document"
+                            required
+                        >
+
+                        <label for="admin-key">Admin Key</label>
+
+                        <input
+                            type="password"
+                            id="admin-key"
+                            placeholder="Enter your admin key"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button
+                            type="submit"
+                            id="upload-btn"
+                            class="upload-btn"
+                        >
+                            Upload &amp; Index
+                        </button>
+
+                    </form>
+
+                    <p id="upload-status" role="status"></p>
+
+                </div>
+
+            </details>
+
+            <button id="new-chat" class="nav-btn">
+                + New Chat
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Chat Messages -->
+        <div id="chat-box" class="chat-box" aria-live="polite">
+
+            <!-- Welcome Screen -->
+            <div id="welcome" class="welcome">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>What can I help you with?</h1>
+
+                <p>Find answers across your knowledge base.</p>
+
+                <div class="suggestions">
+
+                    <button
+                        class="suggestion"
+                        data-question="What is the company's leave policy?"
+                    >
+                        <span class="suggestion-icon">▤</span>
+
+                        <strong>Company policies</strong>
+
+                        <span>Explore employee guidelines</span>
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        data-question="How do I report an IT issue?"
+                    >
+                        <span class="suggestion-icon">⚙</span>
+
+                        <strong>IT support</strong>
+
+                        <span>Find answers to technical issues</span>
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        data-question="What is Agentic RAG?"
+                    >
+                        <span class="suggestion-icon">✦</span>
+
+                        <strong>Explore AI</strong>
+
+                        <span>Learn about AI and RAG</span>
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        data-question="What is the employee onboarding process?"
+                    >
+                        <span class="suggestion-icon">☷</span>
+
+                        <strong>Employee handbook</strong>
+
+                        <span>Retrieve company information</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Chat Composer -->
+        <div class="input-container">
+
+            <form id="chat-form" class="chat-form">
+
+                <textarea
+                    id="question"
+                    placeholder="Ask anything about your documents..."
+                    aria-label="Your question"
+                    rows="2"
+                    minlength="2"
+                    maxlength="3000"
+                    required
+                ></textarea>
+
+                <div class="composer-footer">
+
+                    <span class="composer-label">
+                        Agentic RAG
+                    </span>
+
+                    <button
+                        type="submit"
+                        id="send-btn"
+                        class="send-btn"
+                    >
+                        Send ↑
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="input-note">
+                AI-generated answers may contain inaccuracies.
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
